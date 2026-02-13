@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bianca 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff9ecf,#ff4f8b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    animation:fadeIn 1.5s ease;
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:1rem;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    transition:0.3s ease;
+    margin:10px;
+}
+
+.yes-btn{
+    background:#ff2e75;
+    color:white;
+}
+
+.yes-btn:hover{
+    transform:scale(1.1);
+}
+
+.no-btn{
+    background:white;
+    color:#ff2e75;
+    position:relative;
+}
+
+.countdown{
+    margin-top:15px;
+    font-size:0.9rem;
+    opacity:0.9;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 4s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="question">Bianca, will you be my Valentine? 💖</h1>
+    <p id="subtext">I promise it'll be cute and unforgettable ✨</p>
+
+    <div>
+        <button class="yes-btn" onclick="sayYes()">Yes 💖</button>
+        <button class="no-btn" id="noBtn" onclick="sayNo()">No 💔</button>
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+
+</div>
+
+<script>
+let noCount = 0;
+
+const playfulMessages = [
+    "Are you sure? 🥺",
+    "Hmm... think again 😌",
+    "I’ll bring snacks 🍫",
+    "I’ll plan the cutest date ever 🌸",
+    "Last chance before I run away 😂"
+];
+
+function sayYes(){
+    document.getElementById("question").innerText="YAY BIANCA! 💕";
+    document.getElementById("subtext").innerText=
+    "You just made me the happiest person alive! I can't wait for our date 💖✨";
+    document.querySelector(".yes-btn").style.display="none";
+    document.getElementById("noBtn").style.display="none";
+    startHearts();
+}
+
+function sayNo(){
+    const question=document.getElementById("question");
+    const noBtn=document.getElementById("noBtn");
+
+    if(noCount<5){
+        question.innerText=playfulMessages[noCount];
+        noCount++;
+
+        noBtn.style.position="relative";
+        noBtn.style.left=Math.random()*40-20+"px";
+        noBtn.style.top=Math.random()*30-15+"px";
+    }else{
+        noBtn.style.position="absolute";
+        noBtn.style.left=Math.random()*80+"vw";
+        noBtn.style.top=Math.random()*80+"vh";
+    }
+}
+
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=Math.random()*20+20+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },300);
+}
+
+/* Countdown to February 14 */
+function updateCountdown(){
+    const now=new Date();
+    let year=now.getFullYear();
+    let valentine=new Date(year,1,14);
+
+    if(now>valentine){
+        valentine=new Date(year+1,1,14);
+    }
+
+    const diff=valentine-now;
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff/(1000*60*60))%24);
+    const minutes=Math.floor((diff/(1000*60))%60);
+
+    document.getElementById("countdown").innerText=
+    "⏳ Countdown to Valentine’s Day: "+
+    days+"d "+hours+"h "+minutes+"m 💕";
+}
+
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
